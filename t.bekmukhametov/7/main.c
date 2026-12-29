@@ -69,7 +69,6 @@ int main(int argc, char **argv)
         start = end;
     }
 
-    /* Без SA_RESTART сигнал прерывает ожидание ввода. */
     struct sigaction action = {0};
     action.sa_handler = timeout;
     sigemptyset(&action.sa_mask);
