@@ -20,7 +20,6 @@ static void wakeup(int sig)
     if (sig == SIGINT) stop = 1;
 }
 
-/* На Solaris включаем уведомления SIGIO для сокета. */
 static int watch(int fd)
 {
     int on = 1;
@@ -76,7 +75,6 @@ int main(void)
     }
 
     while (!stop) {
-        /* Один сигнал может соответствовать нескольким подключениям. */
         int client;
         while ((client = accept(fd, NULL, NULL)) >= 0) {
             int i = 0;
@@ -109,7 +107,6 @@ int main(void)
                 clients[i] = -1;
             }
         }
-        /* Сигналы, пришедшие во время обработки, не потеряются. */
         if (!received) sigsuspend(&old);
     }
 
