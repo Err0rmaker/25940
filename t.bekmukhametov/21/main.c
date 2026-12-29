@@ -31,7 +31,6 @@ int main(void)
         return 1;
     }
 
-    /* Разрешаем сигналы только на время ожидания. */
     while (!done) sigsuspend(&old);
     printf("\nBeeps: %d\n", (int)count);
     return 0;
