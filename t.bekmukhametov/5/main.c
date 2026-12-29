@@ -36,7 +36,6 @@ int main(int argc, char **argv)
             perror("lseek");
             return 1;
         }
-        /* В конце файла возможна строка без перевода строки. */
         if (end == start) break;
         if (count == capacity) {
             capacity += 64;
