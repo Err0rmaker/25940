@@ -34,7 +34,7 @@ int main(void)
 
     setbuf(stdout, NULL);
     while (read(0, &ch, 1) == 1) {
-        if (ch == 4 && len == 0) {       /* Ctrl-D */
+        if (ch == 4 && len == 0) {
             break;
         } else if (ch == '\n') {
             putchar('\n');
@@ -47,7 +47,7 @@ int main(void)
         } else if (ch == old.c_cc[VKILL]) {
             erase(len);
             len = 0;
-        } else if (ch == 23) {            /* Ctrl-W */
+        } else if (ch == 23) {
             int before = len;
             while (len && line[len - 1] == ' ') len--;
             while (len && line[len - 1] != ' ') len--;
@@ -59,7 +59,6 @@ int main(void)
                 int start = len;
                 if (ch != ' ')
                     while (start && line[start - 1] != ' ') start--;
-                /* Слово длиннее всей строки приходится разбить. */
                 if (start == 0) start = len;
                 len -= start;
                 erase(len);
