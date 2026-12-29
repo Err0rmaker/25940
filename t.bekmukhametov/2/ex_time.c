@@ -7,7 +7,6 @@ int main(void)
     time_t now;
     struct tm *sp;
 
-    /* По условию PST = UTC минус 8 часов. */
     if (setenv("TZ", "PST8", 1) == -1) {
         perror("setenv");
         return 1;
