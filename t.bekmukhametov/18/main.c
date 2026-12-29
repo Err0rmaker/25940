@@ -18,7 +18,6 @@ static int show(char *path)
     if (S_ISDIR(st.st_mode)) mode[0] = 'd';
     else if (!S_ISREG(st.st_mode)) mode[0] = '?';
 
-    /* Девять младших битов задают три группы прав rwx. */
     for (int i = 0; i < 9; i++)
         if (st.st_mode & (0400 >> i)) mode[i + 1] = "rwx"[i % 3];
 
