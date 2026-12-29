@@ -27,7 +27,6 @@ int main(int argc, char **argv)
         return 1;
     }
 
-    /* В одном аргументе могут быть сразу несколько опций. */
     for (i = 1; i < argc; i++)
         capacity += strlen(argv[i]);
     struct option_data *list = calloc(capacity, sizeof(*list));
@@ -46,7 +45,6 @@ int main(int argc, char **argv)
         count++;
     }
 
-    /* getopt читает слева направо, выполняем в обратном порядке. */
     while (count > 0) {
         count--;
         key = list[count].key;
